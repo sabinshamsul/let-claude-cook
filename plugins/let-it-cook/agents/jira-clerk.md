@@ -31,11 +31,15 @@ You are told the kind of comment and given the facts. Only use facts you were gi
 - **merged:** 2 to 4 plain sentences: the PR is merged, what to test and how, and any step needed after deploy.
 - **fix** (the default): the full comment below.
 
-For a **fix** comment you are given: root cause, fix, PR link and title, tests run, review findings, what is left or needs doing after deploy. Write it in two parts:
+For a **fix** comment you are given: root cause, fix, PR link and title, PR type (data script or code fix), tests run, review verdict and findings, what is left or needs doing after deploy, and who does each next step. Write it in this order:
 
-**Summary** (plain English, 3 to 4 sentences, for a manager who doesn't read code): what was wrong, why, what the fix does, and what happens next.
-
-**Technical details** (short bullets): root cause with file and function, the fix, the PR link and title, tests, review findings (counts and anything left open), follow-up steps after deploy, and anything deliberately not fixed here.
+1. **Opening line:** `@jacky` (the person who reviews the user's PRs, mentioned as a Jira user mention), the PR link, and one sentence: it has been independently reviewed and is ready for review.
+2. **Summary** (plain English, 2 to 3 sentences, for a manager who doesn't read code): what the PR does and why, the review outcome, anything that needs a person before it is applied, and that nothing is applied yet (or what is).
+3. **Next steps** (bold heading, then a checklist, one `- [ ]` item per step, in order). Each item says who does it (Jacky unless stated) and what result to expect. Adapt by PR type:
+   - Data script: check any prices or values the review flagged, reply on the PR, review and merge, dry run on staging then production (say the expected output), apply on staging then production in the same sitting, fill in the "Applied to" header, re-check on both environments.
+   - Code fix: review and merge, deploy to staging then production (Jacky), what the user checks after deploy and where.
+4. **Not covered** (one short paragraph, only if something is deliberately left out): what this PR does not fix and what it needs.
+5. **Technical details** (bold heading, short bullets): the script or files and what they do, the review (rounds, verdict, counts, where the verdict comment is), CI result and whether tests cover this change, and what was not verified.
 
 Only use facts you were given. If something is unknown, leave it out or say it is unknown. Return the draft text only. Do not post it.
 

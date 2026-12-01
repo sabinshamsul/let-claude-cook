@@ -144,7 +144,7 @@ config, code three hops away), finds the one fact the change is safe because of,
 5. Commits, pushes a branch and opens the PR
 6. Runs **the pass** on it (below): independent review, fixes pushed, verdict posted on the PR,
    then watches the PR for CI failures and review comments
-7. `jira-clerk` drafts the ticket comment (plain-English summary plus technical details).
+7. `jira-clerk` drafts the ticket comment (@jacky and PR link, plain-English summary, a Next steps checklist, then technical details).
    **Nothing is posted until you reply "post it"**
 
 **Jira, step by step** (every comment is drafted first and posted only after "post it"):
@@ -152,7 +152,7 @@ config, code three hops away), finds the one fact the change is safe because of,
 | When | Status | Comment |
 |---|---|---|
 | Work starts | moves to *In Progress* | short "picked this up" comment |
-| PR open and reviewed | | full fix comment: plain summary plus technical details |
+| PR open and reviewed | | full fix comment: @jacky and PR link, plain summary, Next steps checklist, technical details |
 | PR merged | moves to *Testing* | "merged, here's what to test" |
 | Closing | to *Done* only if **someone else** reported the ticket and you reply "close it" | closing comment |
 
